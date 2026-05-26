@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  /* ボトムナビ + 将来の AdSense アンカー広告分 */
+  --bottom-nav-height: 3.5rem;
+  --ad-banner-height: 3.125rem;
+  --bottom-chrome-height: calc(
+    var(--bottom-nav-height) + var(--ad-banner-height) +
+      env(safe-area-inset-bottom, 0px)
+  );
+
+  --app-bg: #0f1419;
+  --app-surface: #1a2332;
+  --app-border: #2d3a4d;
+  --app-text: #f0f4f8;
+  --app-text-muted: #94a3b8;
+  --app-accent: #3b82f6;
+  --app-accent-muted: #1e3a5f;
+}
+
+@theme inline {
+  --color-app-bg: var(--app-bg);
+  --color-app-surface: var(--app-surface);
+  --color-app-border: var(--app-border);
+  --color-app-text: var(--app-text);
+  --color-app-text-muted: var(--app-text-muted);
+  --color-app-accent: var(--app-accent);
+  --color-app-accent-muted: var(--app-accent-muted);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Hiragino Sans",
+    "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP",
+    sans-serif;
+  line-height: 1.5;
+  overscroll-behavior-y: none;
+}
+
+/* タップ遅延・ダブルタップズーム対策 */
+a,
+button,
+[role="button"],
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 28rem;
+  margin-inline: auto;
+  background-color: var(--app-bg);
+}
+
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: var(--bottom-chrome-height);
+}
+
+.bottom-chrome {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 28rem;
+  z-index: 50;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.ad-slot {
+  height: var(--ad-banner-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+  color: var(--app-text-muted);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+}
+
+.bottom-nav {
+  height: var(--bottom-nav-height);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background-color: var(--app-surface);
+  border-top: 1px solid var(--app-border);
+}
+
+.bottom-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  padding: 0.375rem 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--app-text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.bottom-nav-link[data-active="true"] {
+  color: var(--app-accent);
+}
+
+.bottom-nav-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.field-input {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--app-border);
+  background-color: rgba(0, 0, 0, 0.25);
+  padding: 0.625rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--app-text);
+}
+
+.field-input:focus {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 1px;
+}
+
+/* コート描画（Canvas）— GPU レイヤー・タッチ最適化 */
+.court-canvas-wrap {
+  contain: layout paint style;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.court-canvas-base,
+.court-canvas-stroke {
+  display: block;
+  will-change: transform;
+}
+
+.court-canvas-stroke {
+  cursor: crosshair;
+}
